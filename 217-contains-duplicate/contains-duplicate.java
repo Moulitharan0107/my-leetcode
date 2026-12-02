@@ -1,9 +1,14 @@
 class Solution {
     public boolean containsDuplicate(int[] nums) {
-        HashSet<Integer>hs=new HashSet<>();
+        Set<Integer>hm=new HashSet<>();
         for(int i:nums){
-            hs.add(i);
+            if(!hm.contains(i)){
+                hm.add(i);
+            }
+            else{
+                return true;
+            }
         }
-        return(hs.size()!=nums.length);
+        return false;
     }
 }
